@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('categorias', function (Blueprint $table) {
             $table->id();
-            //crear FK
+            //crear FK, si se elimina un usuario se elimina, todas las referencias a ese usuario
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->string("nombre");
             $table->timestamps();
